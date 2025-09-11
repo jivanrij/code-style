@@ -129,9 +129,13 @@ Examples:
 
 ### Nova Resources
 
-#### Slugs
+#### Slugs fields
 
 Use \Laravel\Nova\Fields\Slug (https://nova.laravel.com/docs/v5/resources/fields#slug-field) for managing slug fields. 
+
+#### Price fields
+
+Use \Laravel\Nova\Fields\Currency (https://nova.laravel.com/docs/v5/resources/fields#currency-field) for showing prices. Make sure the prices are stored in the database as cents.
 
 ## HTML
 
