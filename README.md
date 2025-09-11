@@ -138,7 +138,6 @@ Example:
 	->from('title')
 	->separator('-')
 	->sortable()
-    ->readonly(true)
 	->rules('required', 'string', 'max:255', 'unique:shipping_methods,slug,{{resourceId}}')
 	->creationRules('unique:shipping_methods,slug')
 	->updateRules('unique:shipping_methods,slug,{{resourceId}}')
@@ -147,7 +146,18 @@ Example:
 
 #### Price fields
 
-Use \Laravel\Nova\Fields\Currency (https://nova.laravel.com/docs/v5/resources/fields#currency-field) for showing prices. Make sure the prices are stored in the database as cents.
+Example:
+```php
+\Laravel\Nova\Fields\Currency::make(__('Base Cost'), 'base_costs')
+    ->asMinorUnits() // Make sure the prices are stored in the database as cents.
+    ->sortable()
+    ->filterable()
+    ->currency('EUR')
+    ->min(0)
+    ->step(0.01)
+    ->rules('required', 'numeric', 'min:0')
+    ->help(__('Base shipping cost (excluding tax)')),
+```
 
 ## HTML
 
