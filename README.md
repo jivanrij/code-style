@@ -7,7 +7,7 @@
 - **Frontend** Vue or Blade with TailwindCSS
 - **ORM:** Eloquent
 
-## PHP / Laravel
+## PHP / Laravel / Nova
 
 ### Indentation
 
@@ -126,6 +126,12 @@ Namespace: \App\Parsers
 
 Examples:
 - `UserParser::get($user)->detailPage()` Returns data for the detail page of the User
+
+### Nova Resources
+
+#### Slugs
+
+Use \Laravel\Nova\Fields\Slug (https://nova.laravel.com/docs/v5/resources/fields#slug-field) for managing slug fields. 
 
 ## HTML
 
