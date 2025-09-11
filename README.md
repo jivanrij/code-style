@@ -138,6 +138,7 @@ Example:
 	->from('title')
 	->separator('-')
 	->sortable()
+    ->readonly(true)
 	->rules('required', 'string', 'max:255', 'unique:shipping_methods,slug,{{resourceId}}')
 	->creationRules('unique:shipping_methods,slug')
 	->updateRules('unique:shipping_methods,slug,{{resourceId}}')
