@@ -131,7 +131,18 @@ Examples:
 
 #### Slugs fields
 
-Use \Laravel\Nova\Fields\Slug (https://nova.laravel.com/docs/v5/resources/fields#slug-field) for managing slug fields. 
+Example:
+```php
+// A slug field on the shipping_methods table that is filled based on the title field.
+\Laravel\Nova\Fields\Slug::make(__('Slug'), 'slug')
+	->from('title')
+	->separator('-')
+	->sortable()
+	->rules('required', 'string', 'max:255', 'unique:shipping_methods,slug,{{resourceId}}')
+	->creationRules('unique:shipping_methods,slug')
+	->updateRules('unique:shipping_methods,slug,{{resourceId}}')
+	->help(__('Unique identifier for the shipping method (auto-generated from title)')),
+```
 
 #### Price fields
 
